@@ -1,0 +1,597 @@
+/* --- GLOBAL STYLES --- */
+        :root {
+            --primary-blue: #2563eb;
+            --deep-blue: #1e3a8a;
+            --accent-cyan: #06b6d4;
+            --bg-light: #ffffff;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-light);
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* --- GLASSMORPHISM NAVBAR --- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            color: var(--deep-blue) !important;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: #475569 !important;
+            font-weight: 600;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link {
+            position: relative; /* Penting! Agar garis mengacu pada teks link */
+            color: #475569 !important;
+            font-weight: 600;
+            margin: 0 10px;
+            padding-bottom: 5px; /* Memberi sedikit jarak antara teks dan garis */
+            transition: color 0.3s;
+        }
+
+        /* Membuat garis semu (::after) */
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;      /* Ketebalan garis */
+            bottom: 0;        /* Letak garis di bawah */
+            left: 0;
+            background-color: var(--primary-blue); /* Warna Biru */
+            
+            /* LOGIKA ANIMASI DARI TENGAH */
+            transform: scaleX(0);       /* Awalnya ukurannya 0 (hilang) */
+            transform-origin: bottom center; /* Titik tumpu animasi di tengah */
+            transition: transform 0.3s ease-in-out; /* Kecepatan animasi */
+        }
+
+        /* Saat di-hover, garis memanjang */
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            transform: scaleX(1); /* Ukuran menjadi 100% */
+        }
+
+        /* Warna teks saat hover */
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            color: var(--primary-blue) !important;
+        }
+
+        .btn-nav-cta {
+            background: var(--primary-blue);
+            color: white !important;
+            border-radius: 50px;
+            padding: 8px 25px !important;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            /* Tambahkan border transparan agar ukuran tombol tidak loncat saat hover */
+            border: 2px solid transparent; 
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav-cta:hover {
+            background-color: #ffffff; /* Latar jadi Putih */
+            color: #000000 !important; /* Font jadi Hitam */
+            border-color: var(--primary-blue); /* (Opsional) Garis pinggir biru */
+            transform: translateY(-2px); /* Efek naik sedikit */
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15); /* Bayangan lebih halus */
+        }
+
+        /* --- IMAGE-STYLE DIVIDER (FADING LINE + ICON) --- */
+        .custom-divider {
+            margin: 20px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .divider-line {
+            width: 100%;
+            max-width: 900px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b8d4ff, transparent);
+            position: absolute;
+            z-index: 1;
+        }
+
+        .divider-icon-box {
+            position: relative;
+            z-index: 2;
+            background-color: #ffffff; /* Sesuaikan dengan background section */
+            padding: 0 25px;
+        }
+
+        .divider-icon-box i {
+            font-size: 1.8rem;
+            color: #b8d4ff;
+        }
+
+        /* --- HERO SECTION (GIS THEME) --- */
+        .hero-section {
+            padding: 180px 0 120px 0;
+            background: radial-gradient(circle at top right, #1e40af, #0f172a);
+            position: relative;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Grid Background (Efek Koordinat Peta) */
+        .hero-bg-grid {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0));
+        }
+
+        /* Glowing Orbs */
+        .glow-orb {
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            filter: blur(120px);
+            opacity: 0.2;
+            z-index: 0;
+            animation: floatOrb 10s infinite alternate;
+        }
+        .orb-1 { top: -100px; right: -100px; }
+        .orb-2 { bottom: -100px; left: -100px; background: var(--primary-blue); }
+
+        .hero-content { position: relative; z-index: 5; }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 550px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* CSS UNTUK KURSOR MENGETIK */
+        .typing-cursor::after {
+            content: '|';
+            display: inline-block;
+            margin-left: 2px;
+            color: var(--accent-cyan);
+            animation: blinkCursor 0.8s infinite;
+        }
+        
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 1. Tambahkan Definisi Animasi Keyframes ini (taruh di paling bawah style) */
+        @keyframes floatEffect {
+            0% {
+                transform: translateY(0);
+                box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+            }
+            100% {
+                transform: translateY(-10px); /* Bergerak ke atas 10px */
+                box-shadow: 0 20px 40px rgba(6, 182, 212, 0.6); /* Bayangan membesar saat naik */
+            }
+        }
+
+        /* 2. Update class tombol Anda */
+        .btn-hero-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--primary-blue));
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+
+            /* --- BARIS INI YANG BIKIN ANIMASI --- */
+            /* floatEffect = nama animasi */
+            /* 3s = durasi 1 siklus (naik turun) */
+            /* ease-in-out = gerakan halus (pelan-cepat-pelan) */
+            /* infinite = selamanya */
+            /* alternate = bolak-balik (naik terus turun, bukan reset) */
+            animation: floatEffect 1.5s ease-in-out infinite alternate;
+        }
+
+        /* 3. Opsional: Pause animasi saat kursor diarahkan (biar gampang diklik) */
+        .btn-hero-primary:hover {
+            animation-play-state: paused; 
+            transform: translateY(-5px); /* Tetap naik sedikit saat hover */
+            color: white;
+        }
+
+        /* --- CSS KHUSUS SECTION TUJUAN & MANFAAT --- */
+        .benefit-icon-box {
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.1);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        /* Warna spesifik untuk ikon */
+        .icon-blue { background: #e0f2fe; color: #0284c7; }
+        .icon-green { background: #dcfce7; color: #16a34a; }
+        .icon-purple { background: #f3e8ff; color: #9333ea; }
+        .icon-orange { background: #ffedd5; color: #ea580c; }
+
+        .tujuan-list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .check-circle {
+            min-width: 28px; height: 28px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+
+        /* 3D Map Stack Animation */
+        .map-stack-container {
+            height: 400px; perspective: 1000px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .map-stack {
+            position: relative; width: 100%; height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateX(55deg) rotateZ(-35deg) scale(0.8);
+            transition: transform 0.5s ease;
+        }
+        .hero-section:hover .map-stack { transform: rotateX(50deg) rotateZ(-30deg) scale(0.85); }
+        
+        .map-layer {
+            position: absolute; width: 350px; height: 250px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 15px;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.5s;
+            left: 50%; top: 50%;
+            margin-left: -175px; margin-top: -125px;
+        }
+        .layer-1 { transform: translateZ(0px); background: #1e293b; }
+        .layer-2 { transform: translateZ(60px); background: #334155; opacity: 0.8; }
+        .layer-3 { transform: translateZ(120px); border: none; background: transparent; display: flex; justify-content: center; align-items: center;}
+        
+        .map-pin { font-size: 4rem; color: #fbbf24; animation: bounce 2s infinite; text-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        
+        .map-stack-container:hover .layer-2 { transform: translateZ(90px); }
+        .map-stack-container:hover .layer-3 { transform: translateZ(180px); }
+
+        /* --- INTERACTIVE MAP OVERLAY (NEW) --- */
+        .map-frame-wrapper {
+            position: relative;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 8px solid white;
+        }
+
+        .map-hover-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Gradasi Transparan Biru ke Hitam */
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0; /* Sembunyi Default */
+            transition: all 0.4s ease-in-out;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+        }
+
+        .map-frame-wrapper:hover .map-hover-overlay {
+            opacity: 1; /* Muncul saat Hover */
+        }
+
+        .btn-buka-map {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            border: 2px solid white;
+            border-radius: 50px;
+            background: transparent;
+            transform: translateY(20px);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .map-frame-wrapper:hover .btn-buka-map {
+            transform: translateY(0);
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        /* --- LAYOUT PETA STATIC (NEW) --- */
+        .layout-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .layout-img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* --- INFINITE MARQUEE GALLERY --- */
+        .marquee-wrapper {
+            overflow: hidden; /* Sembunyikan yang lewat batas layar */
+            background: white;
+            padding: 50px 0;
+            position: relative;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 30px; /* Jarak antar kartu */
+            width: max-content; /* Lebar mengikuti konten */
+            
+            /* Animasi jalan ke kiri */
+            /* 40s = Kecepatan (makin besar angkanya, makin pelan) */
+            animation: scrollLoop 40s linear infinite;
+        }
+
+        /* Fitur: Stop saat mouse diarahkan */
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        .school-card-slide {
+            width: 300px;
+            flex-shrink: 0; /* Agar kartu tidak gepeng */
+            border-radius: 15px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.3s;
+        }
+        
+        .school-card-slide:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+        }
+
+        .school-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* --- LOGIKA LOOPING --- */
+        @keyframes scrollLoop {
+            0% { 
+                transform: translateX(0); 
+            }
+            100% { 
+                /* Geser ke kiri sejauh 50% (panjang 1 set data) */
+                /* Saat sampai sini, posisi akan reset ke 0% secara instan */
+                /* Karena kontennya kembar, tidak akan terlihat kedip */
+                transform: translateX(-50%); 
+            }
+        }
+
+        /* Efek Pudar di Kiri dan Kanan agar terlihat halus */
+        .fade-left, .fade-right {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 150px; /* Lebar gradasi */
+            z-index: 2;
+            pointer-events: none; /* Agar klik tembus ke bawah */
+        }
+        .fade-left { 
+            left: 0; 
+            background: linear-gradient(to right, #fff, transparent); 
+        }
+        .fade-right { 
+            right: 0; 
+            background: linear-gradient(to left, #fff, transparent); 
+        }
+
+        /* --- PROFILE SECTION STYLES --- */
+        .profile-section {
+            background-color: #ffffff; /* BACKGROUND UTAMA JADI PUTIH */
+            position: relative;
+        }
+
+        .profile-card {
+            background: #f8fafc; /* KARTU JADI ABU-ABU MUDA (Supaya kontras) */
+            border-radius: 25px;
+            padding: 50px 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+            background: #ffffff; /* Saat di-hover kartu jadi putih bersih */
+        }
+
+        /* Hiasan background abstrak di dalam kartu */
+        .card-decoration {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px auto;
+        }
+
+        .profile-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Lingkaran hiasan di belakang foto */
+        .profile-circle-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(1.1);
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .social-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            color: white;
+            transition: 0.3s;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+        
+        .btn-ig { background: #E1306C; }
+        .btn-gh { background: #333; }
+        .btn-email { background: #EA4335; }
+        
+        .social-btn:hover { transform: scale(1.1); filter: brightness(1.1); color: white; }
+
+        /* --- FOOTER OPSI 1 --- */
+        .footer-modern {
+            background-color: #0f172a; /* Biru Gelap Modern */
+            color: #cbd5e1;
+            padding: 60px 0 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-title {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-blue);
+            padding-left: 5px; /* Efek geser saat hover */
+        }
+
+        .social-icon-circle {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-right: 10px;
+        }
+        .social-icon-circle:hover { background: var(--primary-blue); transform: translateY(-3px); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 50px;
+            padding-top: 25px;
+            font-size: 0.9rem;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
